@@ -1,4 +1,4 @@
-Below you can find the documentation for all statistical function in `summarystats`.
+Below you can find the documentation for all statistical functions in `summarystats`.
 
 The package currently includes the following functionality:
 
@@ -47,6 +47,23 @@ const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 const trimMean = getTrimmedMean(array, 2)
 ```
 
+### Median
+
+The median is the value separating the higher half from the lower half of a data sample, a population, or a probability distribution. For a data set, it may be thought of as "the middle" value. ([Wikipedia](https://en.wikipedia.org/wiki/Median))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getMedian } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const median = getMedian(array, 2)
+```
+
+
+### Mode
+### Variance
+
 ### Standard deviation
 
 The standard deviation is a measure of the amount of variation or dispersion of a set of values. A low standard deviation indicates that the values tend to be close to the mean of the set, while a high standard deviation indicates that the values are spread out over a wider range. ([Wikipedia](https://en.wikipedia.org/wiki/Standard_deviation))
@@ -66,11 +83,6 @@ const stdPop =  getStandDev(array, false)
 
 Alias: `getStandardDeviation`
 
-
-### Median
-### Mode
-### Variance
-### Standard deviation
 ### Percentile
 ### Quartiles
 ### Range
