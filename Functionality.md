@@ -60,9 +60,42 @@ const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 const median = getMedian(array, 2)
 ```
 
-
 ### Mode
+
+The mode is the value that appears most often in a set of data values. Like the statistical mean and median, the mode is a way of expressing, in a (usually) single number, important information about a random variable or a population. ([Wikipedia](https://en.wikipedia.org/wiki/Mode_(statistics)))
+
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+2. `modeType {String}` - Either "multiple" or "single" if array contains more than one mode. Default is "single".
+
+```js
+import { getMode } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const mode = getMode(array)
+
+// To specify a multiple return values if these is more than one mode
+const mode = getMode(array, 'multiple')
+
+```
+
 ### Variance
+Variance is the expectation of the squared deviation of a random variable from its population mean or sample mean. Variance is a measure of dispersion, meaning it is a measure of how far a set of numbers is spread out from their average value.([Wikipedia](https://en.wikipedia.org/wiki/Variance))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+2. `isSample {Boolean} - Whether or not the data is a population or sample. Default value is `true`.
+
+```js
+import { getVariance } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const variance = getVariance(array, 2)
+
+// To specify that data is population:
+const variancePop =  getVariance(array, false)
+```
+
+
 
 ### Standard deviation
 
@@ -70,7 +103,7 @@ The standard deviation is a measure of the amount of variation or dispersion of 
 
 Parameters:
 1. `array {Array}` - An array of numbers 
-2. `isSample {Boolean}` - Whether or not the data is a population or sample. Default value is `true`.
+2. `isSample {Boolean}` - Whether or not the data is a population or sample. Default value is `true`. In this case degrees of freedom = `n - 1`. When set to false, degrees of freedom = `N` 
 
  ```js
 import { getStandDev } from 'summarystats'
@@ -84,8 +117,42 @@ const stdPop =  getStandDev(array, false)
 Alias: `getStandardDeviation`
 
 ### Percentile
+A k-th percentile is a score below which a given percentage k of scores in its frequency distribution falls (exclusive definition) or a score at or below which a given percentage falls (inclusive definition). ([Wikipedia](https://en.wikipedia.org/wiki/Percentile))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+2. `percentile {Number}` - Percentile to calculate
+
+```js
+import { getPercentile } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const std = getPercentile(array, 60)
+```
+
 ### Quartiles
+A quartile is a type of quantile which divides the number of data points into four parts, or quarters, of more-or-less equal size. The data must be ordered from smallest to largest to compute quartiles; as such, quartiles are a form of order statistic. )[Wikipedia](https://en.wikipedia.org/wiki/Quartile)
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getQuartiles } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const std = getQuartiles(array)
+```
+
 ### Range
+The range of a set of data is the difference between the largest and smallest values, the result of subtracting the sample maximum and minimum. It is expressed in the same units as the data.([Wikipedia](https://en.wikipedia.org/wiki/Range_(statistics)))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getRange } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const std = getRange(array)
+```
+
 ### Interquartile range
 ### Coefficient of variation
 ### Median absolute deviation
