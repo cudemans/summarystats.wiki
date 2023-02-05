@@ -96,7 +96,6 @@ const variancePop =  getVariance(array, false)
 ```
 
 
-
 ### Standard deviation
 
 The standard deviation is a measure of the amount of variation or dispersion of a set of values. A low standard deviation indicates that the values tend to be close to the mean of the set, while a high standard deviation indicates that the values are spread out over a wider range. ([Wikipedia](https://en.wikipedia.org/wiki/Standard_deviation))
@@ -126,7 +125,7 @@ Parameters:
 ```js
 import { getPercentile } from 'summarystats'
 const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-const std = getPercentile(array, 60)
+const sixtyPercentile = getPercentile(array, 60)
 ```
 
 ### Quartiles
@@ -138,7 +137,7 @@ Parameters:
 ```js
 import { getQuartiles } from 'summarystats'
 const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-const std = getQuartiles(array)
+const quartiles = getQuartiles(array)
 ```
 
 ### Range
@@ -150,13 +149,109 @@ Parameters:
 ```js
 import { getRange } from 'summarystats'
 const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-const std = getRange(array)
+const range = getRange(array)
 ```
 
 ### Interquartile range
+The interquartile range (IQR) is a measure of statistical dispersion, which is the spread of the data. It is defined as the difference between the 75th and 25th percentiles of the data.([Wikipedia](https://en.wikipedia.org/wiki/Interquartile_range))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getIQR } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const iqr = getIQR(array)
+```
+
+`Alias: getInterQuartileRange`
+
 ### Coefficient of variation
+The coefficient of variation s a standardised measure of dispersion of a probability distribution or frequency distribution. It is often expressed as a percentage, and is defined as the ratio of the standard deviation to the mean. ([Wikipedia](https://en.wikipedia.org/wiki/Coefficient_of_variation))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+2. `isSample {Boolean}` - Whether or not the data is a population or sample. Default value is `true`. In this case degrees of freedom = `n - 1`. When set to false, degrees of freedom = `N` 
+
+```js
+import { getCoV } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const cov = getCoV(array)
+
+// If data is population
+const popCov = getCoV(array, false)
+```
+
+`Alias: getCoefficientOfVariation`
+
 ### Median absolute deviation
+The median absolute deviation (MAD) of a data set is the average of the absolute deviations from a central point. It is a summary statistic of statistical dispersion or variability. ([Wikipedia](https://en.wikipedia.org/wiki/Average_absolute_deviation))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getMAD } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const mad = getMAD(array)
+```
+
+`Alias: getMedianAbsoluteDeviation`
+
 ### Z score
+The z-score is the number of standard deviations by which the value of an observed value value is above or below the mean value of what is being observed or measured. ([Wikipedia](https://en.wikipedia.org/wiki/Standard_score))
+
+Parameters:
+1. `value {Number}` -  A value for which to calculate the z-score
+2. `array {Array}` - An array of numbers 
+3. `isSample (Boolean} - To specify whether data is a sample of population. Default is `true`.
+
+```js
+import { getZScore } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const zScore = getZScore(5, array)
+
+// To run calculation on a population
+const popZScore = getZScore(5, array, false)
+```
+
 ### Correlation coefficient
+The correlation coefficient is a measure of linear correlation between two sets of data. It is the ratio between the covariance of two variables and the product of their standard deviations; thus, it is essentially a normalised measurement of the covariance, such that the result always has a value between −1 and 1. Currently, this only supports one dimensional data.
+
+Parameters:
+1. `array1 {Array}` - An array of numbers 
+2. `array2 {Array}` - An array of numbers 
+
+```js
+import { getCorrCoeff } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const array2 = [5, 7, 6, 9, 8, 12, 10, 13, 14, 15]
+const corrCoeff = getCorrCoeff(array, array2)
+```
+
+`Alias: getCorrelationCoefficient`
+
 ### Harmonic Mean
+The harmonic mean is one of several kinds of average, and in particular, one of the Pythagorean means. It is sometimes appropriate for situations when the average rate is desired. The harmonic mean can be expressed as the reciprocal of the arithmetic mean of the reciprocals of the given set of observations. It can be calculated by dividing the number of observations by the sum of the reciprocals of all the values. For example, the harmonic mean of 1, 4, 4 would be 3 / (1 / 1) + (1 / 4) + (1/ 4). ([Wikipedia](https://en.wikipedia.org/wiki/Harmonic_mean))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getHarmonicMean } from 'summarystats'
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const harMean = getHarmonicMean(array)
+```
+
 ### Standard error
+The standard error (SE) of a statistic (usually an estimate of a parameter) is the standard deviation of its sampling distribution or an estimate of that standard deviation. If the statistic is the sample mean, it is called the standard error of the mean (SEM). ([Wikipedia](https://en.wikipedia.org/wiki/Standard_error))
+
+Parameters:
+1. `array {Array}` - An array of numbers 
+
+```js
+import { getStandardError } from 'summarystats'
+const array = [8, 12, 15, 7, 10, 6, 13]
+const standError = getStandardError(array)
+```
+
