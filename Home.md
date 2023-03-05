@@ -31,7 +31,10 @@ So far, the package can calculate the stats below. Please see the [functionality
 13. `getZScore`: Takes an array and a value and returns the z-score for the value.
 14. `getCorrCoeff`: Takes two arrays and calculates their correlation coefficient.
 15. `getHarmonicMean`: Takes an array and returns the harmonic mean.
-16. `getStandardError`: Takes an array and returns the standard error.
+16. `getGeometricMean`: Takes an array and returns the geometric mean.
+17. `getStandardError`: Takes an array and returns the standard error.
+18. `getKurtosis` : Takes an array and returns the kurtosis.
+19. `getSkewness`: Takes an array and calculates the skewness.
 
 ## Importing and usage
 
