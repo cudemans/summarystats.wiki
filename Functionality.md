@@ -1,5 +1,16 @@
 Below you can find the documentation for all statistical functions in `summarystats`.
 
+All of the functions below can be imported individually as documented or by importing the `stats` object and calling the statistical functions as methods on this object. For example:
+
+```js
+import stats from "summarystats"
+
+const array = [1, 2, 3, 4]
+
+const mean = stats.getMean(array)
+
+```
+
 The package currently includes the following functionality:
 
 1. [Mean](#Mean)
